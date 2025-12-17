@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qinshi111.studentmanagesystem.mapper.CourseMapper">
+    <update id="updateCourse">
+        update course set cname=#{cname},cscore=#{cscore} where cno=#{cno}
+    </update>
+    <update id="updateCourseExtend">
+        update tc set  classroom=#{param1.classroom},class_time=#{param1.classTime},capacity=#{param1.capacity},enrolled=#{param1.enrolled},status=#{param1.status}
+        where tno=#{param2} and cno=#{param1.cno}
+    </update>
+    <delete id="deleteCourseExtend">
+        delete from stc where tno=#{param2} and cno=#{param1.cno} and sem=#{param1.sem}
+    </delete>
+    <delete id="deleteCourse">
+        delete from tc where tno=#{param2} and cno=#{param1.cno} and sem=#{param1.sem}
+    </delete>
+    <insert id="addCourse">
+        insert into course value(#{cno},#{cname},#{cscore})
+    </insert>
+    <insert id="addCourseExtend">
+        insert into tc value(#{param2},#{param1.cno},#{param1.sem},#{param1.classroom},#{param1.classTime},#{param1.capacity},#{param1.enrolled},#{param1.status})
+    </insert>
+    <select id="getCourseAll" resultType="com.qinshi111.studentmanagesystem.entity.po.CoursePo">
+        select cno,cname,cscore,sem,classroom,class_time,capacity,enrolled,status from course_statistics
+        where tno=#{tno}
+    </select>
+</mapper>

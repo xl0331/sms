@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qinshi111.studentmanagesystem.mapper.HomeMapper">
+    <update id="updateStudent">
+        update stc
+        set   regular_grades=#{param1.regularGrades},final_grade=#{param1.finalGrade}
+        where sno=#{param1.sno} and cno in (select cno from course where cname=#{param1.cname}) and tno=#{param2}
+    </update>
+    <select id="getStudentsList" resultType="com.qinshi111.studentmanagesystem.entity.po.StudentPo">
+        select s.sno,s.sname,c.cname,s.classno,stc.regular_grades, stc.final_grade
+        from student s join stc on s.sno = stc.sno join course c on stc.cno = c.cno
+        <where>
+            <if test="tno!=null and tno!=''">
+                and stc.tno=#{tno}
+            </if>
+            <if test="sem != null and sem != ''">
+                and stc.sem = #{sem}
+            </if>
+            <if test="cname != null and cname != ''">
+                and c.cname = #{cname}
+            </if>
+            <if test="classno != null and classno != ''">
+                and s.classno = #{classno}
+            </if>
+            <if test="sno != null and sno != ''">
+                and s.sno like concat('%',#{sno},'%')
+            </if>
+            <if test="sname != null and sname != ''">
+                and s.sname like concat('%',#{sname},'%')
+            </if>
+        </where>
+        order by s.sno
+        limit #{currentPage},#{pageSize}
+    </select>
+    <select id="getSem" resultType="java.lang.String">
+        select distinct sem
+        from tc where tno=#{tno}
+        order by sem
+    </select>
+    <select id="getCourses" resultType="java.lang.String">
+        select distinct c.cname from course c
+        inner join stc s on c.cno=s.cno
+        where s.tno=#{tno}
+        order by c.cname
+    </select>
+    <select id="getClassno" resultType="java.lang.String">
+        select distinct s.classno from student s
+        inner join stc on s.sno=stc.sno
+        where stc.tno=#{tno}
+        order by s.classno
+    </select>
+    <select id="getTotal" resultType="java.lang.Integer">
+        select count(1)
+        from student s join stc on s.sno = stc.sno join course c on stc.cno = c.cno
+        <where>
+            <if test="tno!=null and tno!=''">
+                and stc.tno=#{tno}
+            </if>
+            <if test="sem != null and sem != ''">
+                and stc.sem = #{sem}
+            </if>
+            <if test="cname != null and cname != ''">
+                and c.cname = #{cname}
+            </if>
+            <if test="classno != null and classno != ''">
+                and s.classno = #{classno}
+            </if>
+            <if test="sno != null and sno != ''">
+                and s.sno like concat('%',#{sno},'%')
+            </if>
+            <if test="sname != null and sname != ''">
+                and s.sname like concat('%',#{sname},'%')
+            </if>
+        </where>
+    </select>
+</mapper>
