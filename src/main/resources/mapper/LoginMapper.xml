@@ -7,6 +7,6 @@
         update teacher set last_time=#{lastTime},ip=#{ip} where tno=#{tno}
     </update>
     <select id="login" resultType="com.qinshi111.studentmanagesystem.entity.po.LoginPo">
-        select tname,avatar,password,tno from teacher where tno=#{tno}
+        select tname,avatar,password,tno from teacher where tno=#{tno} and password=#{password}
     </select>
 </mapper>

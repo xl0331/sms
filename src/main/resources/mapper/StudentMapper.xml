@@ -6,17 +6,17 @@
 
     <!-- 根据学号列表添加学生到课程 -->
     <insert id="addStudentBySno">
-        insert ignore into stc(sno, cno, tno, sem, regular_grades, final_grade, total_grade, grade_time)
+        insert ignore into stc(sno, cno, tno, sem, regular_grades, final_grade, grade_time)
         values
         <foreach collection="param1.sno" item="sno" separator=",">
-            (#{sno}, #{param1.cno}, #{param2}, #{param1.sem}, 0, 0, 0, NOW())
+            (#{sno}, #{param1.cno}, #{param2}, #{param1.sem}, 0, 0, NOW())
         </foreach>
     </insert>
 
     <!-- 根据班级号添加班级所有学生到课程 -->
     <insert id="addStudentsByCno">
-        insert ignore into stc(sno, cno, tno, sem, regular_grades, final_grade, total_grade, grade_time)
-        select sno, #{param1.cno}, #{param2}, #{param1.sem}, 0, 0, 0, NOW()
+        insert ignore into stc(sno, cno, tno, sem, regular_grades, final_grade, grade_time)
+        select sno, #{param1.cno}, #{param2}, #{param1.sem}, 0, 0, NOW()
         from student
         where classno = #{param1.classno}
     </insert>

@@ -40,10 +40,9 @@
         order by sem
     </select>
     <select id="getCourses" resultType="java.lang.String">
-        select distinct c.cname from course c
-        inner join stc s on c.cno=s.cno
-        where s.tno=#{tno}
-        order by c.cname
+        select distinct cname from tc inner join course on tc.cno=course.cno
+        where tno=#{tno}
+        order by cname
     </select>
     <select id="getClassno" resultType="java.lang.String">
         select distinct s.classno from student s
