@@ -10,11 +10,9 @@
     </update>
     <select id="getStudentsList" resultType="com.qinshi111.studentmanagesystem.entity.po.StudentPo">
         select s.sno,s.sname,c.cname,s.classno,stc.regular_grades, stc.final_grade
-        from student s join stc on s.sno = stc.sno join course c on stc.cno = c.cno
+        from student s join (select sno,cno,tno,regular_grades,stc.final_grade from stc where stc.tno=#{tno}) stc
+        on s.sno = stc.sno join course c on stc.cno = c.cno
         <where>
-            <if test="tno!=null and tno!=''">
-                and stc.tno=#{tno}
-            </if>
             <if test="sem != null and sem != ''">
                 and stc.sem = #{sem}
             </if>
